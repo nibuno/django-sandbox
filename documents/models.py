@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Document(models.Model):
     file = models.FileField("ファイル", upload_to="uploads/")
     created_at = models.DateTimeField(verbose_name="作成日時", auto_now_add=True)
