@@ -12,6 +12,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2>マイドキュメント</h2>
             <div>
+                {# TODO: アップロードリンクを作成する #}
                 <a href="/admin/" class="btn btn-outline-secondary">管理画面</a>
                 <a href="/admin/logout/" class="btn btn-outline-danger">ログアウト</a>
             </div>
@@ -51,7 +52,12 @@
                                         </td>
                                         <td>
                                             <div class="btn-group" role="group">
-                                                {# TODO: アップロード・削除のリンクを作成する #}
+                                              <form method="post" action="{% url 'delete_document' document.id %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('本当に削除しますか？');">
+                                                    <i class="fas fa-trash-alt"></i> 削除
+                                                </button>
+                                              </form>
                                             </div>
                                         </td>
                                     </tr>
