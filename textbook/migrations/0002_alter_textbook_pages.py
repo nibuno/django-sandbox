@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('textbook', '0001_initial'),
+        ("textbook", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='textbook',
-            name='pages',
-            field=models.PositiveSmallIntegerField(verbose_name='ページ数'),
+            model_name="textbook",
+            name="pages",
+            field=models.PositiveSmallIntegerField(verbose_name="ページ数"),
         ),
     ]

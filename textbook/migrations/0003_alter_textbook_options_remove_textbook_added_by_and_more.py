@@ -5,43 +5,48 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('textbook', '0002_alter_textbook_pages'),
+        ("textbook", "0002_alter_textbook_pages"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='textbook',
-            options={'verbose_name': '教科書', 'verbose_name_plural': '教科書一覧'},
+            name="textbook",
+            options={"verbose_name": "教科書", "verbose_name_plural": "教科書一覧"},
         ),
         migrations.RemoveField(
-            model_name='textbook',
-            name='added_by',
+            model_name="textbook",
+            name="added_by",
         ),
         migrations.RemoveField(
-            model_name='textbook',
-            name='created_at',
+            model_name="textbook",
+            name="created_at",
         ),
         migrations.RemoveField(
-            model_name='textbook',
-            name='isbn',
+            model_name="textbook",
+            name="isbn",
         ),
         migrations.RemoveField(
-            model_name='textbook',
-            name='publication_date',
+            model_name="textbook",
+            name="publication_date",
         ),
         migrations.RemoveField(
-            model_name='textbook',
-            name='publisher',
+            model_name="textbook",
+            name="publisher",
         ),
         migrations.RemoveField(
-            model_name='textbook',
-            name='updated_at',
+            model_name="textbook",
+            name="updated_at",
         ),
         migrations.AlterField(
-            model_name='textbook',
-            name='pages',
-            field=models.PositiveIntegerField(validators=[django.core.validators.MinValueValidator(1), django.core.validators.MaxValueValidator(100)], verbose_name='ページ数'),
+            model_name="textbook",
+            name="pages",
+            field=models.PositiveIntegerField(
+                validators=[
+                    django.core.validators.MinValueValidator(1),
+                    django.core.validators.MaxValueValidator(100),
+                ],
+                verbose_name="ページ数",
+            ),
         ),
     ]

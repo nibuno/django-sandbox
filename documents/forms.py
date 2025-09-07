@@ -4,9 +4,10 @@ from .models import Document
 
 class DocumentCreateForm(forms.ModelForm):
     """ドキュメント作成用フォーム"""
+
     class Meta:
         model = Document
-        fields = ['file']
+        fields = ["file"]
         widgets = {
-            'file': forms.FileInput(attrs={'class': 'form-control-file'}),
+            "file": forms.FileInput(attrs={"class": "form-control-file"}),
         }

@@ -7,7 +7,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -16,24 +15,59 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='Textbook',
+            name="Textbook",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200, verbose_name='タイトル')),
-                ('author', models.CharField(max_length=100, verbose_name='著者')),
-                ('publisher', models.CharField(max_length=100, verbose_name='出版社')),
-                ('publication_date', models.DateField(verbose_name='出版日')),
-                ('isbn', models.CharField(max_length=13, unique=True, verbose_name='ISBN')),
-                ('pages', models.PositiveIntegerField(help_text='1以上の整数を入力してください。', validators=[django.core.validators.MinValueValidator(1), django.core.validators.MaxValueValidator(100)], verbose_name='ページ数')),
-                ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='作成日時')),
-                ('updated_at', models.DateTimeField(auto_now=True, verbose_name='更新日時')),
-                ('added_by', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL, verbose_name='追加者')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=200, verbose_name="タイトル")),
+                ("author", models.CharField(max_length=100, verbose_name="著者")),
+                ("publisher", models.CharField(max_length=100, verbose_name="出版社")),
+                ("publication_date", models.DateField(verbose_name="出版日")),
+                (
+                    "isbn",
+                    models.CharField(max_length=13, unique=True, verbose_name="ISBN"),
+                ),
+                (
+                    "pages",
+                    models.PositiveIntegerField(
+                        help_text="1以上の整数を入力してください。",
+                        validators=[
+                            django.core.validators.MinValueValidator(1),
+                            django.core.validators.MaxValueValidator(100),
+                        ],
+                        verbose_name="ページ数",
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(auto_now_add=True, verbose_name="作成日時"),
+                ),
+                (
+                    "updated_at",
+                    models.DateTimeField(auto_now=True, verbose_name="更新日時"),
+                ),
+                (
+                    "added_by",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="追加者",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': '教科書',
-                'verbose_name_plural': '教科書一覧',
-                'db_table': 'textbook',
-                'ordering': ['-publication_date'],
+                "verbose_name": "教科書",
+                "verbose_name_plural": "教科書一覧",
+                "db_table": "textbook",
+                "ordering": ["-publication_date"],
             },
         ),
     ]
