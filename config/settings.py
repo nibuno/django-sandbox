@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "documents",
     "textbook",
+    "books",
 ]
 
 MIDDLEWARE = [
