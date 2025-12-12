@@ -33,7 +33,8 @@ def determine_article_status_return_article_status(article: Article) -> ArticleS
     return: ArticleStatus
     """
     if article.published_at:
-        # Incompatible return value type (got "tuple[int, str]", expected "ArticleStatus")  [return-value] でエラーとなる
+        # django-stubsが無いと、以下のエラーとなる
+        # Incompatible return value type (got "tuple[int, str]", expected "ArticleStatus")  [return-value]
         return ArticleStatus.PUBLISHED
     # 上記と同じエラーが発生する
     return ArticleStatus.DRAFT
@@ -48,8 +49,13 @@ def determine_article_status_raises_(article: Article):
     return: ArticleStatus
     """
     if article.published_at:
+        # django-stubsを導入すると、以下のエラーとなる
+        # blogs/models.py:51: error: "ArticleStatus" object is not iterable  [misc]
         status, _ = ArticleStatus.PUBLISHED
+        # django-stubsを導入すると、以下のエラーとなる
+        # error: Cannot determine type of "status"  [has-type]
         return status
+    # 上記と同じエラーが発生する
     status, _ = ArticleStatus.DRAFT
     return status
 
@@ -58,7 +64,8 @@ def determine_article_status_raises_(article: Article):
 def determine_article_status_return_int(article: Article) -> int:
     """記事のステータスを判定する"""
     if article.published_at:
-        # "tuple[int, str]" has no attribute "value"  [attr-defined] となる
+        # django-stubsが無いと、以下のエラーとなる
+        # "tuple[int, str]" has no attribute "value"  [attr-defined]
         return ArticleStatus.PUBLISHED.value
     # 上記と同じエラーになる
     return ArticleStatus.DRAFT.value
