@@ -4,3 +4,4 @@ ruff==0.12.11
 sqlparse==0.5.3
 factory-boy
 mypy==1.19.0
+django-stubs==5.2.8
