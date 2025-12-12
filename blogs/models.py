@@ -39,6 +39,7 @@ def determine_article_status_return_article_status(article: Article) -> ArticleS
     # 上記と同じエラーが発生する
     return ArticleStatus.DRAFT
 
+
 def determine_article_status_raises_(article: Article):
     """記事のステータスを判定する
 
