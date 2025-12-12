@@ -45,7 +45,6 @@ INSTALLED_APPS = [
     "documents",
     "textbook",
     "books",
-    "stubs",
 ]
 
 MIDDLEWARE = [
