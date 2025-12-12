@@ -29,7 +29,8 @@ SECRET_KEY = env.str("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DEBUG")
 
-ALLOWED_HOSTS = []
+# typeを追加しないと、 error: Need type annotation for "ALLOWED_HOSTS" (hint: "ALLOWED_HOSTS: list[<type>] = ...")  [var-annotated] となる
+ALLOWED_HOSTS: list[str] = []
 
 
 # Application definition
@@ -44,6 +45,7 @@ INSTALLED_APPS = [
     "documents",
     "textbook",
     "books",
+    "stubs",
 ]
 
 MIDDLEWARE = [
